@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ShadeLA — Transforming Urban Heat Islands</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../chatbot.css" />
+</head>
+<body>
+  <div class="grain-overlay"></div>
+  
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">
+        <span class="brand-shade">Shade</span><span class="brand-la">LA</span>
+      </h1>
+      <nav class="main-nav">
+        <a href="#summary" class="nav-link">Executive Summary</a>
+        <a href="#findings" class="nav-link">Key Findings</a>
+        <a href="#interventions" class="nav-link">Interventions</a>
+        <a href="#roadmap" class="nav-link">Implementation</a>
+        <a href="#about" class="nav-link">About / Sources</a>
+		<a href="../index.html" class="nav-link">GuideHub</a>
+  
+  
+  
+      </nav>
+      <button class="menu-toggle" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="heat-wave"></div>
+        <div class="heat-wave"></div>
+        <div class="heat-wave"></div>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <div class="badge">Urban Climate Action</div>
+          <h2 class="hero-title">Transforming Urban Heat Islands in South Los Angeles</h2>
+          <p class="kicker">Equitable shade structures & regenerative design for targeted census tracts.</p>
+          <p class="lead">This site summarizes near-term and long-term strategies for canopy expansion, cool pavements, and modular shade networks across prioritized South LA tracts.</p>
+          <a class="btn btn-primary" href="#summary">
+            <span>Read Executive Summary</span>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <path d="M4 10h12m-5-5l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat" data-animate>
+            <div class="stat-icon">👥</div>
+            <div class="stat-value" data-value="23188">0</div>
+            <div class="stat-label">Residents impacted</div>
+          </div>
+          <div class="stat" data-animate>
+            <div class="stat-icon">🌡️</div>
+            <div class="stat-value">111.5–113.8°F</div>
+            <div class="stat-label">Peak LST (range)</div>
+          </div>
+          <div class="stat" data-animate>
+            <div class="stat-icon">🌳</div>
+            <div class="stat-value">98–99%</div>
+            <div class="stat-label">Canopy deficit</div>
+          </div>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M12 5v14m-7-7l7 7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <section id="summary" class="section container">
+      <div class="section-header">
+        <span class="section-number">01</span>
+        <h3 class="section-title">Executive Summary</h3>
+      </div>
+      <p class="intro-text">
+        Selected South LA coastal census tracts show acute urban heat island vulnerability with very high land surface temperatures and near-complete canopy deficits. Near-term tactical shade deployment — modular pergolas, green roofs, permeable pavements and native plantings — plus community co-design are prioritized to produce visible thermal relief within 0–3 years.
+      </p>
+      <div class="two-col">
+        <div class="info-card" data-fade-in>
+          <div class="card-icon">⚠️</div>
+          <h4>Why this matters</h4>
+          <ul>
+            <li>Peak LST values between <strong>111.5–113.8°F</strong> in the highest hotspots.</li>
+            <li>Canopy deficits of <strong>~98–99%</strong> across the prioritized tracts.</li>
+            <li>~<strong>23,188</strong> residents in the four-tract cluster, concentrated vulnerabilities.</li>
+          </ul>
+        </div>
+        <div class="info-card" data-fade-in>
+          <div class="card-icon">🎯</div>
+          <h4>Immediate goals</h4>
+          <ol>
+            <li>Deploy modular pergolas and shaded corridors at anchor intersections.</li>
+            <li>Establish community nurseries and co-design charrettes.</li>
+            <li>Install monitoring sensors to validate thermal performance.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings" class="section alt container">
+      <div class="section-header">
+        <span class="section-number">02</span>
+        <h3 class="section-title">Key Findings</h3>
+      </div>
+      <div class="cards">
+        <article class="card" data-card-hover>
+          <div class="card-header">
+            <div class="card-icon-lg">🏙️</div>
+            <h4>Environmental Stressors</h4>
+          </div>
+          <p>High impervious surfaces (66–94%), local PM2.5 elevated, and constrained coastal plain terrain amplify heat retention. Hotspot analysis identifies corridors for intervention.</p>
+          <div class="card-accent"></div>
+        </article>
+        <article class="card" data-card-hover>
+          <div class="card-header">
+            <div class="card-icon-lg">🤝</div>
+            <h4>Social Vulnerabilities</h4>
+          </div>
+          <p>High percentages of minority populations, renter-dominant neighborhoods, and households without vehicles create equity imperatives for accessible shade near transit and schools.</p>
+          <div class="card-accent"></div>
+        </article>
+        <article class="card" data-card-hover>
+          <div class="card-header">
+            <div class="card-icon-lg">📍</div>
+            <h4>Geospatial Prioritization</h4>
+          </div>
+          <p>PPDAC/GIS overlay with 500m buffers around schools/transit surfaces identifies anchor sites for near-term pilot installations.</p>
+          <div class="card-accent"></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="interventions" class="section container">
+      <div class="section-header">
+        <span class="section-number">03</span>
+        <h3 class="section-title">Recommended Interventions</h3>
+      </div>
+      <div class="grid-3">
+        <div class="interv" data-tilt>
+          <div class="interv-number">01</div>
+          <div class="interv-icon">☀️</div>
+          <h4>Modular Pergolas</h4>
+          <p>12–16 ft photovoltaic-integrated louvers over pedestrian corridors, paired with fast-growing natives for immediate shade. Targets 40–50m spacing to maximize coverage.</p>
+        </div>
+        <div class="interv" data-tilt>
+          <div class="interv-number">02</div>
+          <div class="interv-icon">🛣️</div>
+          <h4>Cool Pavements & Permeable Surfaces</h4>
+          <p>Cool pavement retrofits and permeable paving reduce surface temperatures dramatically and mitigate runoff; idea paired with bioswales and native planting.</p>
+        </div>
+        <div class="interv" data-tilt>
+          <div class="interv-number">03</div>
+          <div class="interv-icon">🌲</div>
+          <h4>Native Canopy Restoration</h4>
+          <p>Tiered canopy expansion (30–50% long-term) using drought-tolerant natives—projected 5–10°F LST reduction and PM2.5 deposition improvements.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap" class="section alt container">
+      <div class="section-header">
+        <span class="section-number">04</span>
+        <h3 class="section-title">Implementation Roadmap</h3>
+      </div>
+      <p class="intro-text">Three-phase rollout from 2026 pilots (IoT-monitored shade hubs) to network maturity by 2035: near-term tactical pilots (0–24 months), mid-term scaling (2–5 years), and long-term canopy & policy integration (5–20 years). Metrics, adaptive monitoring, and anti-displacement safeguards are embedded.</p>
+
+      <div class="timeline">
+        <div class="timeline-item" data-timeline>
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-period">0–6 months</div>
+            <h5>Foundation Phase</h5>
+            <p>Permitting, community charrettes, 2–4 anchor demo sites.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-timeline>
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+            <div class="timeline-line"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-period">6–24 months</div>
+            <h5>Deployment Phase</h5>
+            <p>Deploy modular pergolas, install monitoring sensors, open community nurseries.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-timeline>
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-period">2–5 years</div>
+            <h5>Scaling Phase</h5>
+            <p>Scale corridors and integrate finance & workforce development.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-header">
+        <span class="section-number">05</span>
+        <h3 class="section-title">About / Sources</h3>
+      </div>
+      <p>This website is a concise visualization of the Shade LA report: <em>Shade LA: Transforming Urban Heat Islands in South Los Angeles</em>. The site pulls summaries of the executive findings, geospatial prioritization, recommended designs, and implementation roadmap directly from the report. Key citations are shown inline throughout the site.</p>
+
+      <div class="sources">
+        <div class="source-card">
+          <div class="source-icon">📄</div>
+          <div>
+            <h5>Primary Source</h5>
+            <p><strong>Shade LA – Transforming Urban Heat Islands</strong></p>
+            <p class="source-note">Report PDF uploaded to the conversation. See highlighted source excerpts inline.</p>
+            <a id="download-pdf" href="#" class="source-link">
+              Open full report (PDF)
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 2v8m0 0l3-3m-3 3l-3-3m9 5v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <h3><span class="brand-shade">Shade</span><span class="brand-la">LA</span></h3>
+        <p>Building resilient, equitable communities through climate-responsive design.</p>
+      </div>
+      <div class="footer-info">
+        <small>Built from the Shade LA report • Enhanced interactive experience</small>
+      </div>
+    </div>
+  </footer>
+
+  <button id="scroll-top" class="scroll-top" aria-label="Scroll to top">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5m0 0l-7 7m7-7l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+
+  <!-- AI Chatbot -->
+  <script src="../config.js"></script>
+  <script src="../shadela-pdf-content.js"></script>
+  <script src="../shadela-chatbot.js"></script>
+
+  <!-- Chatbot HTML -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        AI Assistant
+      </div>
+      <button id="chatbot-close" class="chatbot-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input id="chatbot-input-field" type="text" placeholder="Ask me about the ShadeLA project..." />
+      <button id="chatbot-send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+</body>
+</html>

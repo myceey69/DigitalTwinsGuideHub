@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" href="../chatbot.css" />
+
+  <title>PUHC PUEDE Alleys — Resilience + Environmental Justice (South LA)</title>
+  <meta name="description" content="Interactive alley transformation guide for environmental justice, climate resilience, and community health in South LA Census Tracts 2098.10 & 2095.20." />
+
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://{s}.tile.openstreetmap.org" crossorigin>
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <div class="title">PUHC PUEDE Alleys</div>
+          <div class="subtitle">Architecture + urban design for EJ, resilience, & community health</div>
+        </div>
+      </div>
+
+      <input id="search" class="search" placeholder="Search sections…" />
+<a href="../index.html" class="home-button">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  </svg>
+  <span>Back to GuideHub</span>
+</a>
+      <nav id="toc" class="toc">
+        <a href="#overview" class="active">Executive summary</a>
+        <a href="#risk">Stressors + health disparities</a>
+        <a href="#hubs">Alley transformation framework</a>
+        <a href="#water">Permeability + flood response</a>
+        <a href="#mobility">Mobility + access</a>
+        <a href="#green">Shade + cooling strategies</a>
+        <a href="#equity">Culture + rematriation</a>
+        <a href="#monitoring">Monitoring + resident-led engagement</a>
+        <a href="#tools">Tools</a>
+        <a href="#mapSection">Map</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pill">Tracts: 2098.10 + 2095.20</div>
+        <div class="pill">Focus: alleys, shade, air, flooding, access</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-left">
+          <div class="badge">Florence–Firestone • South Los Angeles</div>
+          <h1>Reimagine alleys as bioclimatic spines for environmental justice.</h1>
+          <p>
+            PUHC PUEDE Alleys transforms narrow, heat-trapping, highly impervious alley corridors into
+            shaded, permeable, art-integrated infrastructure that improves air quality, reduces flood risk,
+            and supports community health over 50–100 years.
+          </p>
+
+          <div class="kpis">
+            <div class="kpi stat-card animate-fade-in">
+              <div class="stat-icon">🌡️</div>
+              <div class="kpi-label">Land surface temp</div>
+              <div class="kpi-value">113.8–114.5°F</div>
+            </div>
+            <div class="kpi stat-card animate-fade-in delay-1">
+              <div class="stat-icon">🌳</div>
+              <div class="kpi-label">Canopy deficiency</div>
+              <div class="kpi-value">99.4–99.5%</div>
+            </div>
+            <div class="kpi stat-card animate-fade-in delay-2">
+              <div class="stat-icon">🏗️</div>
+              <div class="kpi-label">Impervious alleys</div>
+              <div class="kpi-value">85.3–86.9%</div>
+            </div>
+            <div class="kpi stat-card animate-fade-in delay-3">
+              <div class="stat-icon">🚗</div>
+              <div class="kpi-label">No-vehicle HH</div>
+              <div class="kpi-value">36.2–38.3%</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn" href="#tools">Jump to tools</a>
+            <a class="btn secondary" href="#mapSection">Jump to map</a>
+          </div>
+        </div>
+
+        <div class="hero-right card">
+          <h3>Tract differences (what changes the design)</h3>
+          <ul class="bullets">
+            <li><b>2098.10:</b> denser grid (113.5 intersections/sq km), higher canyon trapping, and <b>8.2% 100-yr flood exposure</b>.</li>
+            <li><b>2095.20:</b> lower intersection density (60.6/sq km), open space deficits, and youth-focused activation needs.</li>
+            <li><b>Both:</b> narrow 10–15 ft alleys + low night cooling (sky view factor &lt; 0.4), elevating heat risk.</li>
+          </ul>
+          <div class="note">
+            Use the tools below to size permeable retrofits, estimate shade coverage, and build a phased intervention bundle.
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================= IMPACT METRICS ======================= -->
+      <section class="metrics-showcase">
+        <div class="metric-tile" data-aos="fade-up">
+          <div class="metric-icon heat">🌡️</div>
+          <div class="metric-content">
+            <h4>Heat Reduction</h4>
+            <div class="metric-value">8-12°F</div>
+            <div class="metric-label">LST Decrease</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 80%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="100">
+          <div class="metric-icon water">💧</div>
+          <div class="metric-content">
+            <h4>Flood Mitigation</h4>
+            <div class="metric-value">20-25%</div>
+            <div class="metric-label">Runoff Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="200">
+          <div class="metric-icon air">🌬️</div>
+          <div class="metric-content">
+            <h4>Air Quality</h4>
+            <div class="metric-value">12-18%</div>
+            <div class="metric-label">PM2.5 Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 65%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="300">
+          <div class="metric-icon bio">🦋</div>
+          <div class="metric-content">
+            <h4>Biodiversity</h4>
+            <div class="metric-value">+30%</div>
+            <div class="metric-label">Species Richness</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 85%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1) OVERVIEW -->
+      <section id="overview" class="panel">
+        <h2>Executive summary</h2>
+        <p class="muted">
+          The core concept: alleys are already a neighborhood network. Retrofitting them is faster (and often cheaper)
+          than waiting for major street rebuilds — and delivers immediate health benefits: heat relief, air filtration,
+          and safer walking routes for carless households.
+        </p>
+
+        <div class="grid grid-3">
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Heat + canopy crisis</h3>
+            <p>
+              Extreme land surface temperatures (113.8–114.5°F) pair with near-total canopy deficiency (99.4–99.5%),
+              so alleys amplify heat exposure — especially for pedestrians.
+            </p>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Impervious morphology</h3>
+            <p>
+              Typical alleys are 10–15 ft wide and ~85–87% impervious, trapping radiant heat and limiting infiltration.
+              This also worsens localized flood and ponding risks.
+            </p>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Health disparities</h3>
+            <p>
+              Asthma prevalence is cited around 8.9–9%, and pollutant trapping increases in "urban canyon" conditions.
+              Cooling + filtration are health infrastructure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2) RISK -->
+      <section id="risk" class="panel">
+        <h2>Environmental stressors + health disparities</h2>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Heat trapping (form → exposure)</h3>
+            <ul class="bullets">
+              <li>Alley widths: 10–15 ft; imperviousness: 85.3–86.9%.</li>
+              <li>Pedestrian temps can exceed ambient by ~5–8°F during peak hours (as described in the report).</li>
+              <li>Low sky view factors reduce nocturnal cooling by ~3–5°F.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Pollution + airflow</h3>
+            <ul class="bullets">
+              <li>Tract 2098.10: 113.5 intersections/sq km (more canyon trapping).</li>
+              <li>Tract 2095.20: 60.6 intersections/sq km (less dense).</li>
+              <li>Design goal: increase ventilation + integrate filtration surfaces (vegetation + coatings).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout">
+          <b>Design implication:</b> treat alleys like “microclimate corridors” — shade + airflow + filtration + permeable ground
+          are one integrated system, not separate upgrades.
+        </div>
+      </section>
+
+      <!-- 3) HUBS / FRAMEWORK -->
+      <section id="hubs" class="panel">
+        <h2>Alley transformation framework</h2>
+        <p class="muted">
+          The report frames alleys as “bioclimatic architectural spines” that combine modular shade structures,
+          permeable paving, bioswales, and art-integrated installations.
+        </p>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Near-term (1–5 yrs)</h3>
+            <ul class="bullets">
+              <li>Modular shade sails (high SRI) deployed quickly at hot intersections.</li>
+              <li>Permeable paver pilots (higher void ratio) in debris-choked segments.</li>
+              <li>Fast wins validated with before/after temp readings.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Mid-term (5–20 yrs)</h3>
+            <ul class="bullets">
+              <li>Networked bioswales to boost infiltration + filter air/dust.</li>
+              <li>Ventilation enhancements via spacing + form interventions.</li>
+              <li>Sensor feedback loops for pruning + maintenance triggers.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Long-term (20–100 yrs)</h3>
+            <ul class="bullets">
+              <li>“Sponge park” evolution + detention vault strategies.</li>
+              <li>Adaptive systems for warming scenarios (+5–10°F).</li>
+              <li>Governance + stewardship that keeps benefits local.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) WATER -->
+      <section id="water" class="panel">
+        <h2>Permeability + flood response</h2>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Flood disparity</h3>
+            <ul class="bullets">
+              <li><b>Tract 2098.10:</b> ~8.2% 100-year flood exposure (noted as a key differentiator).</li>
+              <li><b>Tract 2095.20:</b> described as 0% in the report’s comparison framing.</li>
+              <li>Impervious alleys reduce infiltration and increase ponding.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Strategy stack</h3>
+            <ul class="bullets">
+              <li>Permeable pavers + grade corrections (target infiltration gains).</li>
+              <li>Bioswales (linear) + compost-amended soils.</li>
+              <li>Detention-ready nodes in flood-vulnerable segments.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5) MOBILITY -->
+      <section id="mobility" class="panel">
+        <h2>Mobility + access</h2>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Why alleys matter for access</h3>
+            <p>
+              With 36.2–38.3% no-vehicle households, alleys are daily walking routes.
+              When they’re hot, unshaded, and uncomfortable, access to services becomes a health equity issue.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Accessibility priorities</h3>
+            <ul class="bullets">
+              <li>Continuous shade + resting points (benches, cool surfaces).</li>
+              <li>Tactile/haptic wayfinding and safer crossings at alley mouths.</li>
+              <li>Safe routes for elders, children, and disability populations.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6) GREEN -->
+      <section id="green" class="panel">
+        <h2>Shade + cooling strategies</h2>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Shade canopies</h3>
+            <p>
+              Rapid-deploy shade sails at hot intersections can reduce pedestrian heat exposure quickly.
+              Treat these as modular “units” that can be replicated.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Cool surfaces</h3>
+            <p>
+              High-reflectance coatings and cool paving reduce surface temperatures and help nighttime recovery,
+              especially where sky view is limited.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Air filtration layers</h3>
+            <p>
+              Vegetated “canyons” + filtration surfaces help reduce pollutant concentrations,
+              especially in higher road density contexts.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <b>Key point:</b> shade isn’t just comfort — it’s protective infrastructure for people who can’t escape heat by car.
+        </div>
+      </section>
+
+      <!-- 7) EQUITY -->
+      <section id="equity" class="panel">
+        <h2>Culture + rematriation</h2>
+        <p class="muted">
+          The report emphasizes integrating Tongva stewardship principles and Mesoamerican immigrant narratives into
+          alley design via art, planting, and community-led governance — treating alleys as civic space, not just service corridors.
+        </p>
+
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Art-integrated infrastructure</h3>
+            <ul class="bullets">
+              <li>Murals + installations paired with cooling/filtration functions.</li>
+              <li>Wayfinding and multilingual signage for environmental literacy.</li>
+              <li>Design as a platform for storytelling and long-term stewardship.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Governance that prevents extraction</h3>
+            <ul class="bullets">
+              <li>Resident-majority committees guiding priorities and phasing.</li>
+              <li>Maintenance skill-building + local job pathways.</li>
+              <li>Metrics shared publicly so benefits are measurable and accountable.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8) MONITORING -->
+      <section id="monitoring" class="panel">
+        <h2>Monitoring + resident-led engagement</h2>
+
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>What to track</h3>
+            <ul class="bullets">
+              <li>Temperature reductions (pre/post shading).</li>
+              <li>Infiltration improvements (ponding frequency).</li>
+              <li>Air quality proxy improvements in corridors.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>How to track</h3>
+            <ul class="bullets">
+              <li>Mobile audits + photo logs.</li>
+              <li>Low-cost sensors + shared dashboards.</li>
+              <li>Monthly walk audits led by residents.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>When to adapt</h3>
+            <ul class="bullets">
+              <li>Replant if shade coverage falls below targets.</li>
+              <li>Shift deployments if the hottest nodes aren’t cooling.</li>
+              <li>Iterate based on user comfort + safety feedback.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9) TOOLS -->
+      <section id="tools" class="panel">
+        <h2>Tools</h2>
+
+        <div class="grid grid-2">
+          <!-- Permeable retrofit sizing -->
+          <div class="card">
+            <h3>Permeable retrofit quick sizer</h3>
+            <p class="muted">Estimate retrofit area and rough runoff volume captured for an alley segment.</p>
+
+            <div class="form-grid">
+              <label>
+                Alley length (ft)
+                <input id="alleyLen" type="number" value="300" min="0" />
+              </label>
+              <label>
+                Alley width (ft)
+                <input id="alleyWid" type="number" value="12" min="0" />
+              </label>
+              <label>
+                Percent to retrofit (%)
+                <input id="retroPct" type="number" value="60" min="0" max="100" />
+              </label>
+              <label>
+                Design storm (in)
+                <input id="stormIn" type="number" value="1" min="0" step="0.1" />
+              </label>
+            </div>
+
+            <button class="btn" id="calcRetroBtn">Calculate</button>
+            <div class="result" id="retroResult">Enter inputs and calculate.</div>
+          </div>
+
+          <!-- Shade planner -->
+          <div class="card">
+            <h3>Shade canopy planner</h3>
+            <p class="muted">Estimate coverage area and a conservative cooling band for modular shade nodes.</p>
+
+            <div class="form-grid">
+              <label>
+                Shade nodes (count)
+                <input id="shadeNodes" type="number" value="6" min="0" />
+              </label>
+              <label>
+                Node footprint (ft × ft)
+                <input id="nodeSize" type="number" value="25" min="0" />
+              </label>
+              <label>
+                Priority intersections (count)
+                <input id="hotNodes" type="number" value="10" min="0" />
+              </label>
+              <label>
+                Cooling band (°F)
+                <select id="coolBand">
+                  <option value="2">2°F (conservative)</option>
+                  <option value="3">3°F</option>
+                  <option value="4" selected>4°F (optimistic)</option>
+                </select>
+              </label>
+            </div>
+
+            <button class="btn" id="calcShadeBtn">Estimate</button>
+            <div class="result" id="shadeResult">Estimate appears here.</div>
+          </div>
+        </div>
+
+        <!-- Bundle builder -->
+        <div class="card">
+          <h3>Phasing bundle builder</h3>
+          <p class="muted">Weight priorities to generate a tract-ready intervention bundle.</p>
+
+          <div class="form-grid form-grid-4">
+            <label>
+              Heat (0–10)
+              <input id="wHeat" type="number" value="9" min="0" max="10" />
+            </label>
+            <label>
+              Air quality (0–10)
+              <input id="wAir" type="number" value="7" min="0" max="10" />
+            </label>
+            <label>
+              Flood (0–10)
+              <input id="wFlood" type="number" value="6" min="0" max="10" />
+            </label>
+            <label>
+              Access (0–10)
+              <input id="wAccess" type="number" value="8" min="0" max="10" />
+            </label>
+          </div>
+
+          <button class="btn" id="buildBundleBtn">Build bundle</button>
+          <div class="result" id="bundleResult">Your bundle will appear here.</div>
+        </div>
+      </section>
+
+      <!-- 10) MAP -->
+      <section id="mapSection" class="panel">
+        <h2>Map</h2>
+        <p class="muted">
+          This map is a starting point (basemap + tract markers + example “priority nodes”).
+          If you provide tract boundary GeoJSON or alley segment data, I can wire in real layers and toggles.
+        </p>
+        <div id="map" class="map"></div>
+
+        <div class="note" style="margin-top:12px;">
+          Suggested next: add layers for shade deployment, permeable pilots, bioswales, and “hot node” intersection points.
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="muted">PUHC PUEDE Alleys — architecture and urban design for EJ, climate resilience, and community health.</div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- AI Chatbot -->
+  <script src="../config.js"></script>
+  <script src="../puhc-pdf-content.js"></script>
+  <script src="../puhc-chatbot.js"></script>
+
+  <!-- Chatbot HTML -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        AI Assistant
+      </div>
+      <button id="chatbot-close" class="chatbot-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input id="chatbot-input-field" type="text" placeholder="Ask me about the PUHC PUEDE Alleys project..." />
+      <button id="chatbot-send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+  <script src="script.js"></script>
+</body>
+</html>

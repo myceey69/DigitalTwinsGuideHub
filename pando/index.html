@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pando Populus — Resilience Assessment (Tract 1397.02)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../chatbot.css" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+</head>
+
+<body>
+  <div class="app" id="app">
+    <button class="show-sidebar" id="showSidebarBtn" aria-label="Show sidebar">☰ Menu</button>
+
+    <nav>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Pando Populus</h1>
+          <div class="meta" style="margin-top:8px;">
+            Environmental & Social Resilience Assessment • Tract 1397.02
+          </div>
+        </div>
+        <button class="hide-btn" id="hideSidebarBtn" aria-label="Hide sidebar">×</button>
+      </div>
+
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10.5 19a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z" stroke="currentColor" opacity=".8" stroke-width="2"/>
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search sections…" autocomplete="off" />
+      </div>
+<a href="../index.html" class="home-button">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  </svg>
+  <span>Back to GuideHub</span>
+</a>
+      <div class="toc" id="toc">
+        <div class="group">Overview</div>
+        <a href="#overview">Executive snapshot</a>
+        <a href="#site">Site profile</a>
+
+        <div class="group">Risks</div>
+        <a href="#heat-air">Heat & air quality</a>
+        <a href="#flood-slr">Flood & sea level rise</a>
+        <a href="#wildfire">Wildfire hazard</a>
+
+        <div class="group">People</div>
+        <a href="#social">Social context</a>
+        <a href="#access">Access & transit</a>
+
+        <div class="group">Action</div>
+        <a href="#strategies">Strategies</a>
+        <a href="#restoration">Restoration targets</a>
+        <a href="#monitoring">Monitoring</a>
+
+        <div class="group">Tools</div>
+        <a href="#map-tools">Interactive map</a>
+        <a href="#priority-tool">Quick prioritizer</a>
+      </div>
+
+      <div class="note" style="margin-top:16px;">
+        Tip: Use search to filter sections. Click any section header to copy a shareable link.
+      </div>
+    </nav>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div>
+          <div class="badge">Coastal enclave • GEOID 06037139702</div>
+          <h2>Pando Populus resilience brief: heat, flood, fire, and accessibility — in one navigable page.</h2>
+          <p>
+            A compact web view of the Pando Populus assessment for Census Tract 1397.02,
+            combining demographics, environmental exposure, and multi-benefit nature-based solutions.
+          </p>
+
+          <div class="actions">
+            <button class="btn brand" id="printBtn">Print / Save PDF</button>
+            <a class="btn" href="#map-tools">Jump to Map</a>
+            <a class="btn" href="#strategies">Jump to Actions</a>
+          </div>
+
+          <div class="kpis" style="margin-top:18px;">
+            <div class="k stat-card animate-fade-in">
+              <div class="stat-icon">👥</div>
+              <div class="small">Population</div>
+              <strong class="counter" data-target="6447">0</strong>
+              <span class="stat-unit">residents</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-1">
+              <div class="stat-icon">👵</div>
+              <div class="small">65+ years</div>
+              <strong class="counter" data-target="24">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-2">
+              <div class="stat-icon">🏠</div>
+              <div class="small">Homeownership</div>
+              <strong class="counter" data-target="88.5">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-3">
+              <div class="stat-icon">🌡️</div>
+              <div class="small">Summer LST</div>
+              <strong class="counter" data-target="110">0</strong>
+              <span class="stat-unit">°F</span>
+            </div>
+            <div class="k stat-card animate-fade-in">
+              <div class="stat-icon">🌊</div>
+              <div class="small">100-yr flood</div>
+              <strong class="counter" data-target="14">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin:0;">
+          <h3 style="margin-top:0;">Headline signals</h3>
+          <ul style="margin:0; padding-left:18px; color:#cfe3ff;">
+            <li>Tree canopy <strong>14.8%</strong> with large canopy deficit</li>
+            <li>PM2.5 <strong>10.67 μg/m³</strong> and asthma <strong>7.2%</strong></li>
+            <li>Wildfire landscape hazard ~<strong>711</strong> but low RiskToHome ~<strong>0.08</strong></li>
+            <li>Ventura/Libbit transit stop: <strong>ID 7028</strong>, ~<strong>5 trips/hr</strong> peak</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======================= IMPACT METRICS ======================= -->
+      <section class="metrics-showcase">
+        <div class="metric-tile" data-aos="fade-up">
+          <div class="metric-icon heat">🌡️</div>
+          <div class="metric-content">
+            <h4>Heat Reduction</h4>
+            <div class="metric-value">5-10°F</div>
+            <div class="metric-label">LST Decrease</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 75%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="100">
+          <div class="metric-icon water">💧</div>
+          <div class="metric-content">
+            <h4>Flood Mitigation</h4>
+            <div class="metric-value">15-20%</div>
+            <div class="metric-label">Runoff Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 60%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="200">
+          <div class="metric-icon air">🌬️</div>
+          <div class="metric-content">
+            <h4>Air Quality</h4>
+            <div class="metric-value">10-15%</div>
+            <div class="metric-label">PM2.5 Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 55%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="300">
+          <div class="metric-icon bio">🦋</div>
+          <div class="metric-content">
+            <h4>Biodiversity</h4>
+            <div class="metric-value">+25%</div>
+            <div class="metric-label">Species Richness</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 80%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- OVERVIEW -->
+      <section class="panel" id="overview">
+        <h2>Executive snapshot</h2>
+        <p class="meta">
+          What matters most: where risks overlap and what “multi-benefit” interventions unlock.
+        </p>
+
+        <div class="grid cols-3">
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Environment</h3>
+            <p>
+              Heat exposure is high (LST ~110°F) with moderate air-quality burden (PM2.5 10.67 μg/m³).
+              Canopy (14.8%) is below typical urban equity targets, limiting cooling and filtration.
+            </p>
+            <div class="badge">Heat • Canopy • Air</div>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Hazards</h3>
+            <p>
+              Current 100-year flood exposure is 13.5–15.3% with SLR vulnerability ~0.29.
+              Wildfire hazard potential is high at the landscape level (~711) though structural risk remains low (~0.08).
+            </p>
+            <div class="badge">Flood • SLR • Fire</div>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>People & Access</h3>
+            <p>
+              An older-skewed tract (24% 65+) requires shaded, low-barrier access.
+              The Ventura/Libbit stop (ID 7028) is a key external gateway for visitors and residents.
+            </p>
+            <div class="badge">Seniors • Mobility</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>At-a-glance chart</h3>
+          <p class="meta">Key indicators (from assessment narrative) — swap in tract dashboard data later if needed.</p>
+          <div class="wf-chart-container" style="margin:0;">
+            <canvas id="pandoChart" aria-label="Pando Populus corridor indicators chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SITE -->
+      <section class="panel" id="site">
+        <h2>Site profile</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Geography</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Total area: <strong>9.39 sq km</strong> (8.85 land + 0.55 water)</li>
+              <li>Protected / undeveloped land: <strong>~77%</strong></li>
+              <li>Imperviousness: <strong>18.7%</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Housing & households</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Units: <strong>2,319</strong> (vacancy ~3.9%)</li>
+              <li>Owner-occupied: <strong>88.5%</strong> (rentals ~7.6%)</li>
+              <li>Pre-1970 housing: <strong>~74%</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- HEAT/AIR -->
+      <section class="panel" id="heat-air">
+        <h2>Heat & air quality</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Heat</h3>
+            <p>
+              Summer mean land surface temperature is ~110°F, amplified by impervious surfaces and
+              a large canopy deficit (majority of tract lacking canopy cover).
+            </p>
+            <div class="badge">LST • Shade</div>
+          </div>
+          <div class="card">
+            <h3>Air</h3>
+            <p>
+              Annual PM2.5 averages 10.67 μg/m³ with asthma prevalence ~7.2%.
+              Tree canopy expansion and filtration corridors provide strong co-benefits.
+            </p>
+            <div class="badge">PM2.5 • Asthma</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FLOOD/SLR -->
+      <section class="panel" id="flood-slr">
+        <h2>Flood & sea level rise</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Current + projected flood exposure</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>100-year floodplain exposure: <strong>13.5–15.3%</strong></li>
+              <li>SLR vulnerability (Avg 2050): <strong>~0.29</strong></li>
+              <li>Risk can expand into restore zones under SLR scenarios</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What to do</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Site bioswales + buffers along low-lying corridors</li>
+              <li>Use contours/slope to route accessible high-ground paths</li>
+              <li>Make gateways permeable + flood-smart (detention-ready)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- WILDFIRE -->
+      <section class="panel" id="wildfire">
+        <h2>Wildfire hazard</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Risk profile</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Landscape hazard potential mean: <strong>~711</strong></li>
+              <li>RiskToHome mean: <strong>~0.08</strong> (low structural risk)</li>
+              <li>Strong indices: home hardening + egress</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Co-benefit approach</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Fire-resilient native canopy corridors with defensible spacing</li>
+              <li>Low-ladder fuel profiles at edges; protect evacuation routes</li>
+              <li>Shade + smoke-ready shelters at key nodes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SOCIAL -->
+      <section class="panel" id="social">
+        <h2>Social context</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Demographics</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Population: <strong>6,447</strong></li>
+              <li>65+: <strong>24%</strong></li>
+              <li>Poverty: <strong>3.5%</strong></li>
+              <li>Disability prevalence: <strong>~9.2%</strong></li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Mobility</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Households without vehicles: <strong>~3.1%</strong></li>
+              <li>Without internet: <strong>~5.9%</strong></li>
+              <li>Road intersections density supports egress</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Implications</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Older residents need shade, benches, low-slope routes</li>
+              <li>Emergency comms must work with/without internet</li>
+              <li>Heat + flood complicate evacuation for mobility-limited users</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCESS -->
+      <section class="panel" id="access">
+        <h2>Access & transit gateway</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Ventura / Libbit stop</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Stop ID: <strong>7028</strong></li>
+              <li>Peak: ~<strong>5 trips/hour</strong> (midday lower)</li>
+              <li>0.25-mile buffer serves ~<strong>785 residents</strong> (incl. ~22% seniors)</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Gateway upgrades</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Shaded, elevated gateway plazas (permeable paving + bioswales)</li>
+              <li>Universal-design link corridors (benches, lighting, low slope)</li>
+              <li>Real-time alerts + wayfinding + resilience hub stop amenities</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- STRATEGIES -->
+      <section class="panel" id="strategies">
+        <h2>Multi-benefit strategies</h2>
+
+        <div class="accordion">
+          <details open>
+            <summary>Canopy + cooling corridors</summary>
+            <div>
+              <ul>
+                <li>Expand native canopy (e.g., coast live oak / sycamore) in restore zones</li>
+                <li>Target measurable LST reductions (often cited as ~5–10°F in narrative)</li>
+                <li>Keep defensible spacing for ember management</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Permeable gateways + stormwater capture</summary>
+            <div>
+              <ul>
+                <li>Elevated, permeable plazas at the Ventura/Libbit interface</li>
+                <li>Bioswales + rain gardens along contours and flood composites</li>
+                <li>Design intent: capture first 25–50 mm of runoff on retrofitted parcels</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Ecological connectivity + habitat restoration</summary>
+            <div>
+              <ul>
+                <li>Rebuild wildlife corridors and restore native mosaics</li>
+                <li>Remove invasive annual grass matrices; improve soil health protocols</li>
+                <li>Integrate cultural history and stewardship practices where appropriate</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Transit stop as resilience hub</summary>
+            <div>
+              <ul>
+                <li>Green/cool roof shelter, solar lighting, real-time arrivals</li>
+                <li>Adjacent rain garden + shaded waiting zones for seniors</li>
+                <li>Wayfinding + web interface for closures and safe routes</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- RESTORATION -->
+      <section class="panel" id="restoration">
+        <h2>Restoration targets</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Targets</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Increase effective canopy/connectivity by <strong>10–20%</strong> in restore zones</li>
+              <li>Capture/infiltrate first <strong>25–50 mm</strong> runoff on developed parcels</li>
+              <li>Shift fuels toward low-ladder, fire-resilient assemblages across <strong>75%</strong> restored area</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Phasing</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Phase 1: gateway pilots + measurable cooling/shade outcomes</li>
+              <li>Phase 2: scale corridors + bioswale network + restoration polygons</li>
+              <li>Phase 3: equity + performance evaluation (canopy/drone surveys + sensors)</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MONITORING -->
+      <section class="panel" id="monitoring">
+        <h2>Monitoring</h2>
+        <p>
+          Track outcomes with practical metrics: canopy cover, habitat connectivity, infiltration (mm/event),
+          fuel continuity, LST reduction, PM2.5 attenuation, and social indicators (shaded route access, gateway use).
+        </p>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Environment</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Canopy % + health</li>
+              <li>LST (°F) change</li>
+              <li>PM2.5 receptor monitoring</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Infrastructure</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Runoff captured (m³/event)</li>
+              <li>Flood closure frequency</li>
+              <li>Gateway performance logs</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Access</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Shade % along routes</li>
+              <li>Transit wait-time exposure</li>
+              <li>Assisted rides on extreme days</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAP -->
+      <section class="panel" id="map-tools">
+        <h2>Interactive map</h2>
+        <p class="meta">
+          Placeholder map + gateway marker. If you export GeoJSON (tract boundary / flood composite / restore polygons),
+          I can wire real layers + toggles.
+        </p>
+        <div id="map" role="application" aria-label="Map of Pando Populus tract"></div>
+
+        <div class="note" style="margin-top:16px;">
+          Next upgrade: add toggles for Flood Composite, Slope/Contours, Restore Polygons, and Transit Buffers.
+        </div>
+      </section>
+
+      <!-- PRIORITIZER -->
+      <section class="panel" id="priority-tool">
+        <h2>Quick prioritizer</h2>
+        <p>Adjust weights to generate an action bundle (heat / flood / access).</p>
+
+        <div class="calc">
+          <div class="row">
+            <label>
+              Heat priority (0–10)
+              <input id="heatInput" type="number" min="0" max="10" value="9" />
+            </label>
+            <label>
+              Flood priority (0–10)
+              <input id="floodInput" type="number" min="0" max="10" value="6" />
+            </label>
+            <label>
+              Access priority (0–10)
+              <input id="accessInput" type="number" min="0" max="10" value="8" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn brand" id="buildBundleBtn">Build bundle</button>
+            <button class="btn" id="resetBundleBtn">Reset</button>
+          </div>
+
+          <div class="result" id="bundleResult" style="margin-top:14px;">
+            Your bundle will appear here.
+          </div>
+        </div>
+      </section>
+
+      <footer class="meta" style="display:block; margin:24px 0 40px;">
+        Built from the “Pando Populus: Comprehensive Environmental and Social Resilience Assessment for Census Tract 1397.02”. :contentReference[oaicite:2]{index=2}
+      </footer>
+    </main>
+  </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- AI Chatbot -->
+  <script src="../config.js"></script>
+  <script src="../pando-pdf-content.js"></script>
+  <script src="../pando-chatbot.js"></script>
+
+  <!-- Chatbot HTML -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        AI Assistant
+      </div>
+      <button id="chatbot-close" class="chatbot-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input id="chatbot-input-field" type="text" placeholder="Ask me about the Pando Populus project..." />
+      <button id="chatbot-send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>

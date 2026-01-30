@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" type="text/css" href="reclamation_style.css">
+  <link rel="stylesheet" href="../chatbot.css" />
+  <title>Reclamation Site 2 • Ecosystem Restoration Dashboard</title>
+  <meta name="description" content="Interactive ecosystem restoration dashboard for Reclamation Site 2 (Census Tract 6017, West Athens): heat, flood, air quality, habitat, and phased implementation." />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin>
+  <link rel="preconnect" href="https://{s}.tile.openstreetmap.org" crossorigin>
+  <link rel="stylesheet" href="https://unpkg.com/modern-css-reset/dist/reset.min.css"/>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+<div class="app">
+  <button class="show-sidebar" id="showSidebar">☰ Menu</button>
+
+  <nav id="sidebar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>Reclamation Site 2</h1>
+      <button id="hideSidebar" class="hide-btn" title="Hide sidebar">×</button>
+    </div>
+
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21 21l-4.2-4.2M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <input id="search" placeholder="Search sections…" />
+    </div>
+	
+
+	
+    <div class="progress-indicator">
+      <div class="progress-label">Reading Progress</div>
+      <div class="progress-bar-container">
+        <div class="progress-bar" id="readingProgress"></div>
+      </div>
+    </div>
+	
+
+    <div class="toc" id="toc">
+      <div class="group">Report</div>
+      <a href="#overview">Overview</a>
+      <a href="#context">Site Context</a>
+      <a href="#challenges">Primary Challenges</a>
+      <a href="#framework">Ecosystem Design Framework</a>
+      <a href="#species">Species & Soil Protocols</a>
+      <a href="#xr">VR/XR Co‑Design</a>
+      <a href="#intel">Environmental Intelligence</a>
+      <a href="#roadmap">Roadmap & Metrics</a>
+
+      <div class="group">Interactive</div>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#calculator">Quick Calculators</a>
+      <a href="#mapSection">Map</a>
+      <a href="#timeline">Interactive Timeline</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ======================= HERO / OVERVIEW ======================= -->
+    <section class="hero" id="overview">
+      <div>
+        <span class="badge animate-fade-in">Urban Ecosystem Restoration • West Athens (CT 6017)</span>
+        <br/>
+        <h2 class="animate-slide-up">Transforming a fenced urban void into a climate‑resilient ecosystem</h2>
+        <p class="animate-slide-up delay-1">
+          Reclamation Site 2 targets intertwined climate and equity stressors in Census Tract 6017 (GEOID
+          06037601700): extreme heat (109°F land surface temperature), near‑total canopy absence (0.75%),
+          21.4–28.2% flood risk (119–157 properties), elevated PM2.5 (11.73 μg/m³), and asthma prevalence
+          of 8.7%. The plan combines restoration, permeable infrastructure, social space, and a sensor/AI
+          feedback network with community governance.
+        </p>
+
+        <div class="actions animate-slide-up delay-2">
+          <button class="btn brand" onclick="window.print()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            Print / Save as PDF
+          </button>
+          <a class="btn" href="#dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+            Jump to Dashboard
+          </a>
+        </div>
+
+        <div class="kpis animate-slide-up delay-3">
+          <div class="k stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="small">Population density</div>
+            <strong class="counter" data-target="6564">0</strong>
+            <span class="stat-unit">/ km²</span>
+          </div>
+          <div class="k stat-card">
+            <div class="stat-icon">🌍</div>
+            <div class="small">Minority population</div>
+            <strong class="counter" data-target="99.8">0</strong>
+            <span class="stat-unit">%</span>
+          </div>
+          <div class="k stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="small">Poverty</div>
+            <strong class="counter" data-target="17.5">0</strong>
+            <span class="stat-unit">%</span>
+          </div>
+          <div class="k stat-card">
+            <div class="stat-icon">🌳</div>
+            <div class="small">Tree canopy</div>
+            <strong class="counter" data-target="0.75">0</strong>
+            <span class="stat-unit">%</span>
+          </div>
+        </div>
+
+        <div class="callout pulse-highlight">
+          <strong>Projected Year‑3 outcomes:</strong>
+          +5–10% canopy, 15–20% runoff capture, PM2.5 ↓10–15%, biodiversity +25%, with phased delivery and
+          adaptive thresholds.
+        </div>
+      </div>
+
+      <div class="panel chart-container">
+        <div class="small" style="margin-bottom:8px"><strong>Program blend</strong> (target allocation)</div>
+        <canvas id="blendChart" height="210" aria-label="Program blend chart"></canvas>
+        <div class="small" style="margin-top:10px">
+          30% ecological restoration • 40% permeable infrastructure • 20% social spaces • 10% intelligence.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= IMPACT METRICS ======================= -->
+    <section class="metrics-showcase">
+      <div class="metric-tile" data-aos="fade-up">
+        <div class="metric-icon heat">🌡️</div>
+        <div class="metric-content">
+          <h4>Heat Reduction</h4>
+          <div class="metric-value">5-10°F</div>
+          <div class="metric-label">LST Decrease</div>
+          <div class="metric-progress">
+            <div class="metric-bar" style="--progress: 75%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="metric-tile" data-aos="fade-up" data-aos-delay="100">
+        <div class="metric-icon water">💧</div>
+        <div class="metric-content">
+          <h4>Flood Mitigation</h4>
+          <div class="metric-value">15-20%</div>
+          <div class="metric-label">Runoff Reduction</div>
+          <div class="metric-progress">
+            <div class="metric-bar" style="--progress: 60%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="metric-tile" data-aos="fade-up" data-aos-delay="200">
+        <div class="metric-icon air">🌬️</div>
+        <div class="metric-content">
+          <h4>Air Quality</h4>
+          <div class="metric-value">10-15%</div>
+          <div class="metric-label">PM2.5 Reduction</div>
+          <div class="metric-progress">
+            <div class="metric-bar" style="--progress: 55%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="metric-tile" data-aos="fade-up" data-aos-delay="300">
+        <div class="metric-icon bio">🦋</div>
+        <div class="metric-content">
+          <h4>Biodiversity</h4>
+          <div class="metric-value">+25%</div>
+          <div class="metric-label">Species Richness</div>
+          <div class="metric-progress">
+            <div class="metric-bar" style="--progress: 80%"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CONTEXT ======================= -->
+    <section class="panel" id="context">
+      <h3>
+        <span class="section-icon">📍</span>
+        Site Context
+      </h3>
+      <div class="program-cards">
+        <div class="program-card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Where it is</h4>
+          <ul>
+            <li>West Athens, Los Angeles County — Census Tract 6017 (GEOID 06037601700).</li>
+            <li>Clay‑rich Baldwin Hills geological formation; low permeability increases flash‑flood risk.</li>
+            <li>Within the Los Angeles River watershed; upstream runoff concentrates in local low points.</li>
+          </ul>
+        </div>
+        <div class="program-card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Why it matters</h4>
+          <ul>
+            <li>High impervious cover (76.6%) and degraded soils (organic matter &lt; 1%) amplify heat and flooding.</li>
+            <li>Near I‑105 (~500 m), with elevated PM2.5 exposure and compounding health burdens.</li>
+            <li>Fragmented habitat: 52.5 road intersections / km²; avian diversity ~40% lower than nearby Kenneth Hahn Park.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CHALLENGES ======================= -->
+    <section class="panel" id="challenges">
+      <h3>
+        <span class="section-icon">⚠️</span>
+        Primary Climate & Ecological Challenges
+      </h3>
+      <div class="challenges-grid">
+        <div class="challenge-card" data-challenge="heat">
+          <div class="challenge-icon">🔥</div>
+          <h4>Heat island</h4>
+          <div class="challenge-stat">109°F</div>
+          <ul>
+            <li>Summer land surface temperature with limited shade.</li>
+            <li>Goal: reduce local LST by ~5–10°F through canopy + shaded social nodes.</li>
+          </ul>
+          <button class="expand-btn" onclick="toggleChallenge(this)">Learn More →</button>
+          <div class="challenge-detail">
+            <p>The urban heat island effect is amplified by extensive impervious surfaces and lack of vegetation. Strategic canopy placement and bioswale systems will create cooling microclimates.</p>
+          </div>
+        </div>
+        <div class="challenge-card" data-challenge="flood">
+          <div class="challenge-icon">🌊</div>
+          <h4>Flood vulnerability</h4>
+          <div class="challenge-stat">119-157</div>
+          <ul>
+            <li>Properties at 100‑year flood risk (21.4–28.2%).</li>
+            <li>Goal: 15–20% runoff reduction using bioswales, permeable paths, and infiltration galleries.</li>
+          </ul>
+          <button class="expand-btn" onclick="toggleChallenge(this)">Learn More →</button>
+          <div class="challenge-detail">
+            <p>Linear bioswales and permeable infrastructure will detain stormwater, reducing peak flows and protecting vulnerable properties.</p>
+          </div>
+        </div>
+        <div class="challenge-card" data-challenge="air">
+          <div class="challenge-icon">💨</div>
+          <h4>Air quality & health</h4>
+          <div class="challenge-stat">11.73 μg/m³</div>
+          <ul>
+            <li>PM2.5 concentration; asthma prevalence ~8.7%.</li>
+            <li>Goal: PM2.5 reduction of ~10–15% via canopy filtration and understory "leaf‑filter" guilds.</li>
+          </ul>
+          <button class="expand-btn" onclick="toggleChallenge(this)">Learn More →</button>
+          <div class="challenge-detail">
+            <p>Native species like black sage and coast live oak will filter particulates while providing ecosystem services.</p>
+          </div>
+        </div>
+        <div class="challenge-card" data-challenge="habitat">
+          <div class="challenge-icon">🦜</div>
+          <h4>Habitat fragmentation</h4>
+          <div class="challenge-stat">52.5</div>
+          <ul>
+            <li>Road intersections per km² disconnect patches.</li>
+            <li>Goal: +25% species richness and improved corridor function toward park networks.</li>
+          </ul>
+          <button class="expand-btn" onclick="toggleChallenge(this)">Learn More →</button>
+          <div class="challenge-detail">
+            <p>Creating wildlife corridors and restoring riparian buffers will reconnect fragmented habitats and support biodiversity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= FRAMEWORK ======================= -->
+    <section class="panel" id="framework">
+      <h3>
+        <span class="section-icon">🎯</span>
+        Integrated Ecosystem Design Framework
+      </h3>
+      <div class="grid cols-2">
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Core moves</h4>
+          <ul class="bullets">
+            <li><strong>Soil restoration:</strong> 20–30 cm amendments (biochar/compost + mycorrhizae) to unlock rooting and water holding.</li>
+            <li><strong>Linear bioswales:</strong> ~2 m wide, full site length, capturing 1–2" storms and cutting runoff.</li>
+            <li><strong>Shade + social nodes:</strong> permeable benches/pergolas to create safe, cool, accessible micro‑refuges.</li>
+            <li><strong>Mobility corridor:</strong> permeable path connectivity toward Kenneth Hahn to stitch ecological + social access.</li>
+          </ul>
+        </div>
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Design specs (examples)</h4>
+          <ul class="bullets">
+            <li>200 coast live oaks (<em>Quercus agrifolia</em>) at 15 ft spacing for canopy.</li>
+            <li>500 black sage (<em>Salvia mellifera</em>) + California buckwheat (<em>Eriogonum fasciculatum</em>) understory clusters.</li>
+            <li>Mulefat (<em>Baccharis salicifolia</em>) + rushes (<em>Juncus patens</em>) in bioswales for sediment capture and PM2.5 filtration.</li>
+            <li>IoT mesh (50 sensors) feeding AI loops for adaptive irrigation, canopy health, PM2.5 monitoring.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= SPECIES ======================= -->
+    <section class="panel" id="species">
+      <h3>
+        <span class="section-icon">🌿</span>
+        Species Selection & Soil Restoration Protocols
+      </h3>
+      
+      <div class="species-showcase">
+        <div class="species-card" data-species="oak">
+          <div class="species-image oak-img"></div>
+          <div class="species-info">
+            <h4>Coast Live Oak</h4>
+            <div class="species-latin">Quercus agrifolia</div>
+            <div class="species-stats">
+              <div class="stat"><strong>200</strong> <span>individuals</span></div>
+              <div class="stat"><strong>15 ft</strong> <span>spacing</span></div>
+              <div class="stat"><strong>90%</strong> <span>survival</span></div>
+            </div>
+            <p>Keystone species providing canopy coverage, acorn production, and wildlife habitat.</p>
+          </div>
+        </div>
+        
+        <div class="species-card" data-species="sage">
+          <div class="species-image sage-img"></div>
+          <div class="species-info">
+            <h4>Black Sage</h4>
+            <div class="species-latin">Salvia mellifera</div>
+            <div class="species-stats">
+              <div class="stat"><strong>500</strong> <span>plants</span></div>
+              <div class="stat"><strong>1.2 m</strong> <span>spacing</span></div>
+              <div class="stat"><strong>PM2.5</strong> <span>filtration</span></div>
+            </div>
+            <p>Erosion control and air filtration through leaf capture of particulates.</p>
+          </div>
+        </div>
+        
+        <div class="species-card" data-species="mulefat">
+          <div class="species-image mulefat-img"></div>
+          <div class="species-info">
+            <h4>Mulefat</h4>
+            <div class="species-latin">Baccharis salicifolia</div>
+            <div class="species-stats">
+              <div class="stat"><strong>200</strong> <span>cuttings</span></div>
+              <div class="stat"><strong>Riparian</strong> <span>buffer</span></div>
+              <div class="stat"><strong>Flood</strong> <span>tolerant</span></div>
+            </div>
+            <p>Stabilizes bioswale sediments and creates micro-refugia for amphibians.</p>
+          </div>
+        </div>
+        
+        <div class="species-card" data-species="buckwheat">
+          <div class="species-image buckwheat-img"></div>
+          <div class="species-info">
+            <h4>California Buckwheat</h4>
+            <div class="species-latin">Eriogonum fasciculatum</div>
+            <div class="species-stats">
+              <div class="stat"><strong>30+</strong> <span>pollinators</span></div>
+              <div class="stat"><strong>2 m</strong> <span>spacing</span></div>
+              <div class="stat"><strong>1.5 m</strong> <span>roots</span></div>
+            </div>
+            <p>Supports pollinator populations and breaks through soil compaction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="soil-protocol">
+        <h4>Soil Amendment Timeline</h4>
+        <div class="protocol-steps">
+          <div class="protocol-step">
+            <div class="step-number">1</div>
+            <div class="step-content">
+              <div class="step-time">Month 0</div>
+              <h5>Aeration & Amendment</h5>
+              <p>30cm subsoil aeration with 30% biochar-compost blend to boost water holding 25%</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">2</div>
+            <div class="step-content">
+              <div class="step-time">Month 1</div>
+              <h5>Mycorrhizal Inoculation</h5>
+              <p>Glomus intraradices application (1kg/100m²) with pioneer seeding</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">3</div>
+            <div class="step-content">
+              <div class="step-time">Months 3-6</div>
+              <h5>Mulch Cap</h5>
+              <p>10cm woodchip mulch suppressing weeds 80%, sequestering 2t C/ha/yr</p>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="step-number">4</div>
+            <div class="step-content">
+              <div class="step-time">Ongoing</div>
+              <h5>Adaptive Management</h5>
+              <p>IoT-monitored fertigation reducing external inputs 70% post-establishment</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= XR ======================= -->
+    <section class="panel" id="xr">
+      <h3>
+        <span class="section-icon">🥽</span>
+        VR/XR Co‑Design Process
+      </h3>
+      <div class="xr-showcase">
+        <div class="xr-visual">
+          <div class="xr-mockup">
+            <div class="vr-headset"></div>
+            <div class="xr-particles"></div>
+          </div>
+        </div>
+        <div class="xr-content">
+          <h4>Community-Driven Design</h4>
+          <p>Four modular XR stations deploy along the corridor, enabling residents to co-author adaptive interventions through immersive simulations.</p>
+          
+          <div class="xr-features">
+            <div class="xr-feature">
+              <div class="feature-icon">🎮</div>
+              <h5>Interactive Simulation</h5>
+              <p>Adjust plant spacing, bioswale widths, and visualize flood reductions in real-time</p>
+            </div>
+            <div class="xr-feature">
+              <div class="feature-icon">🗣️</div>
+              <h5>Multilingual Access</h5>
+              <p>41.6% LEP sessions with real-time Spanish translation via voice AI</p>
+            </div>
+            <div class="xr-feature">
+              <div class="feature-icon">✅</div>
+              <h5>Community Approval</h5>
+              <p>70% local approval required before resource allocation</p>
+            </div>
+            <div class="xr-feature">
+              <div class="feature-icon">💎</div>
+              <h5>Design Credits</h5>
+              <p>Blockchain ledger tracking contributions with $500 stipends and metadata credits</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= INTELLIGENCE ======================= -->
+    <section class="panel" id="intel">
+      <h3>
+        <span class="section-icon">🤖</span>
+        Environmental Intelligence Network
+      </h3>
+      <div class="intel-grid">
+        <div class="intel-card">
+          <div class="intel-icon">📊</div>
+          <h4>What gets measured</h4>
+          <ul class="bullets">
+            <li>Soil moisture (VWC), bioswale saturation and overflow events</li>
+            <li>Vegetation health (NDVI), survival, and canopy growth</li>
+            <li>PM2.5 trends and anomaly detection (e.g., &gt;15 µg/m³)</li>
+            <li>Heat exposure and shaded‑route usage</li>
+          </ul>
+        </div>
+        <div class="intel-card">
+          <div class="intel-icon">⚙️</div>
+          <h4>How it adapts</h4>
+          <ul class="bullets">
+            <li>Automated irrigation reallocations based on forecasts + sensor thresholds</li>
+            <li>Adaptive planting densities (e.g., sage spacing tightened in high‑exposure zones)</li>
+            <li>Flood forecasting tied to hydrologic models for proactive path/berm adjustments</li>
+            <li>Public dashboard "Ecosystem Health Score" blending key indicators</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="sensor-network">
+        <h4>Distributed Sensor Mesh (50 nodes)</h4>
+        <div class="sensor-grid">
+          <div class="sensor-type">
+            <div class="sensor-icon hydro">💧</div>
+            <strong>10</strong> Hydrological
+            <small>VWC & EC monitoring</small>
+          </div>
+          <div class="sensor-type">
+            <div class="sensor-icon temp">🌡️</div>
+            <strong>15</strong> Atmospheric
+            <small>LST & microclimate</small>
+          </div>
+          <div class="sensor-type">
+            <div class="sensor-icon air">🌬️</div>
+            <strong>10</strong> Air Quality
+            <small>PM2.5 & NDVI</small>
+          </div>
+          <div class="sensor-type">
+            <div class="sensor-icon flow">🌊</div>
+            <strong>5</strong> Flow Gauges
+            <small>Peak flow logging</small>
+          </div>
+          <div class="sensor-type">
+            <div class="sensor-icon bio">🦋</div>
+            <strong>10</strong> Biodiversity
+            <small>Species tracking</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= ROADMAP ======================= -->
+    <section class="panel" id="roadmap">
+      <h3>
+        <span class="section-icon">🗺️</span>
+        Phased Implementation Roadmap & Metrics
+      </h3>
+
+      <div class="roadmap-timeline">
+        <div class="timeline-phase" data-phase="1">
+          <div class="phase-marker">
+            <div class="phase-number">1</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-duration">Months 1–6</div>
+            <h4>Network Baseline & Soil Priming</h4>
+            <div class="phase-budget">$60,000</div>
+            <ul>
+              <li>BioBlitz and XR history scans (50 participants)</li>
+              <li>Aerate/amend full site soils (30cm depth)</li>
+              <li>Deploy 4 XR pods and seed pioneer meadows</li>
+              <li>Initiate cohort training (GIS/XR)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="timeline-phase" data-phase="2">
+          <div class="phase-marker">
+            <div class="phase-number">2</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-duration">Months 7–12</div>
+            <h4>Guild Establishment & Feedback Loops</h4>
+            <div class="phase-budget">$70,000</div>
+            <ul>
+              <li>Plant understory guilds (500 sage/buckwheat)</li>
+              <li>Construct 10 permeable nodes</li>
+              <li>Launch XR narrative marketplace</li>
+              <li>Run 10 resilience drills</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="timeline-phase" data-phase="3">
+          <div class="phase-marker">
+            <div class="phase-number">3</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-duration">Months 13–24</div>
+            <h4>Canopy Closure & Intelligence Scaling</h4>
+            <div class="phase-budget">$80,000</div>
+            <ul>
+              <li>Establish overstory (150 oaks at 15ft spacing)</li>
+              <li>Expand sensor mesh to 50 nodes with ML</li>
+              <li>Build full mobility corridor</li>
+              <li>Deploy modular pods (8 units)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="timeline-phase" data-phase="4">
+          <div class="phase-marker">
+            <div class="phase-number">4</div>
+            <div class="phase-line"></div>
+          </div>
+          <div class="phase-content">
+            <div class="phase-duration">Months 25+</div>
+            <h4>Self-Sustaining Governance</h4>
+            <div class="phase-budget">$40,000/year</div>
+            <ul>
+              <li>Transition to stewardship guild (20 paid roles)</li>
+              <li>Annual network recalibration</li>
+              <li>Export model to 5 tracts/year</li>
+              <li>Community board governs surpluses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="key-targets">
+        <h4>Key Targets</h4>
+        <div class="targets-grid">
+          <div class="target-item">
+            <div class="target-icon">🌳</div>
+            <div class="target-value">+5–10%</div>
+            <div class="target-label">Canopy tract-wide</div>
+          </div>
+          <div class="target-item">
+            <div class="target-icon">💧</div>
+            <div class="target-value">15–20%</div>
+            <div class="target-label">Runoff reduction</div>
+          </div>
+          <div class="target-item">
+            <div class="target-icon">🌬️</div>
+            <div class="target-value">10–15%</div>
+            <div class="target-label">PM2.5 decrease</div>
+          </div>
+          <div class="target-item">
+            <div class="target-icon">🦋</div>
+            <div class="target-value">+25%</div>
+            <div class="target-label">Species richness</div>
+          </div>
+          <div class="target-item">
+            <div class="target-icon">👥</div>
+            <div class="target-value">~80%</div>
+            <div class="target-label">Local involvement</div>
+          </div>
+          <div class="target-item">
+            <div class="target-icon">🗣️</div>
+            <div class="target-value">~90%</div>
+            <div class="target-label">LEP access</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= DASHBOARD ======================= -->
+    <section class="panel" id="dashboard">
+      <h3>
+        <span class="section-icon">📊</span>
+        Dashboard
+      </h3>
+      <div class="grid cols-2">
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Baseline vs targets</h4>
+          <p class="small">Simple illustrative view of the plan's quantitative targets (from the report narrative).</p>
+          <canvas id="targetsChart" height="220"></canvas>
+        </div>
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Risk snapshot</h4>
+          <div class="kpis">
+            <div class="k"><div class="small">Heat (LST)</div><strong>109°F</strong></div>
+            <div class="k"><div class="small">PM2.5</div><strong>11.73</strong><div class="small">μg/m³</div></div>
+            <div class="k"><div class="small">Impervious</div><strong>76.6%</strong></div>
+            <div class="k"><div class="small">Flood risk</div><strong>21.4–28.2%</strong></div>
+          </div>
+          <div class="small" style="margin-top:10px">
+            Use the calculators below to sketch rough "order‑of‑magnitude" impacts for canopy filtration and runoff capture.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= CALCULATORS ======================= -->
+    <section class="panel" id="calculator">
+      <h3>
+        <span class="section-icon">🧮</span>
+        Quick Calculators
+      </h3>
+
+      <div class="calculator-tabs">
+        <button class="calc-tab active" data-calc="runoff">💧 Runoff Capture</button>
+        <button class="calc-tab" data-calc="pm25">🌬️ PM2.5 Reduction</button>
+      </div>
+
+      <div class="calculator-content active" data-calc="runoff">
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>Runoff capture estimator</h4>
+          <p class="small">Estimate annual stormwater captured from a treated catchment area. (For planning sketches only.)</p>
+          <div class="form-grid">
+            <label>Area treated (acres)
+              <input id="areaAc" type="number" min="0" step="0.01" value="5" />
+            </label>
+            <label>Annual rainfall (inches)
+              <input id="rainIn" type="number" min="0" step="0.1" value="14" />
+            </label>
+            <label>Capture efficiency (0–1)
+              <input id="captureEff" type="number" min="0" max="1" step="0.05" value="0.18" />
+            </label>
+            <button class="btn brand" id="runoffBtn" type="button">Estimate captured volume</button>
+          </div>
+          <div class="result" id="runoffResult" aria-live="polite">—</div>
+        </div>
+      </div>
+
+      <div class="calculator-content" data-calc="pm25">
+        <div class="card interactive-card">
+          <div class="card-glow"></div>
+          <h4>PM2.5 reduction sketch</h4>
+          <p class="small">Approximate reduction based on target percent decrease (10–15%).</p>
+          <div class="form-grid">
+            <label>Baseline PM2.5 (μg/m³)
+              <input id="pmBase" type="number" min="0" step="0.01" value="11.73" />
+            </label>
+            <label>Target reduction (%)
+              <input id="pmPct" type="number" min="0" max="100" step="1" value="12" />
+            </label>
+            <button class="btn brand" id="pmBtn" type="button">Compute target</button>
+          </div>
+          <div class="result" id="pmResult" aria-live="polite">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================= MAP ======================= -->
+    <section class="panel" id="mapSection">
+      <h3>
+        <span class="section-icon">🗺️</span>
+        Map
+      </h3>
+      <p class="small">
+        Interactive map centered on West Athens (Census Tract 6017). Explore the site location and nearby ecological anchors.
+      </p>
+      <div class="map-controls">
+        <button class="map-btn" onclick="focusSite()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          Focus Site
+        </button>
+        <button class="map-btn" onclick="focusPark()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          Kenneth Hahn Park
+        </button>
+      </div>
+      <div id="map" role="region" aria-label="Map of Reclamation Site 2 and nearby anchors"></div>
+    </section>
+
+    <!-- ======================= INTERACTIVE TIMELINE ======================= -->
+    <section class="panel" id="timeline">
+      <h3>
+        <span class="section-icon">⏱️</span>
+        Interactive Timeline
+      </h3>
+      <div class="timeline-interactive">
+        <div class="timeline-slider">
+          <input type="range" min="0" max="36" value="0" id="timelineSlider" />
+          <div class="timeline-markers">
+            <span>Start</span>
+            <span>6 mo</span>
+            <span>12 mo</span>
+            <span>18 mo</span>
+            <span>24 mo</span>
+            <span>30 mo</span>
+            <span>36 mo</span>
+          </div>
+        </div>
+        <div class="timeline-display">
+          <div class="timeline-month">Month <span id="currentMonth">0</span></div>
+          <div class="timeline-progress-bar">
+            <div class="timeline-progress-fill" id="timelineProgressFill"></div>
+          </div>
+          <div class="timeline-events" id="timelineEvents">
+            <div class="timeline-event">
+              <strong>Project Kickoff</strong>
+              <p>Move the slider to explore implementation milestones →</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Built from your uploaded report <strong>"Reclamation Site 2: Holistic Ecosystem Restoration for Climate‑Resilient Urban Equity in Census Tract 6017"</strong> (Jan 14, 2026). Metrics and targets shown here come from the report narrative.
+      </div>
+      <div style="margin-top:6px" class="small">
+        Accessibility: keyboard navigation, focusable controls, reduced motion by OS setting, and print styles.
+      </div>
+    </footer>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+  integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+  crossorigin=""></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="reclamation_script.js"></script>
+
+<!-- AI Chatbot -->
+<script src="../config.js"></script>
+<script src="../reclamation-pdf-content.js"></script>
+<script src="../reclamation-chatbot.js"></script>
+
+<!-- Chatbot HTML -->
+<div id="chatbot" class="chatbot">
+  <div class="chatbot-header">
+    <div class="chatbot-title">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      AI Assistant
+    </div>
+    <button id="chatbot-close" class="chatbot-close">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div id="chatbot-messages" class="chatbot-messages"></div>
+  <div class="chatbot-input">
+    <input id="chatbot-input-field" type="text" placeholder="Ask me about the Reclamation Site 2 project..." />
+    <button id="chatbot-send">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- Chatbot Toggle Button -->
+<button id="chatbot-toggle" class="chatbot-toggle">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+  </svg>
+</button>
+
+<script>
+  // Sidebar toggle
+  const hideBtn = document.getElementById('hideSidebar');
+  const showBtn = document.getElementById('showSidebar');
+  const app = document.querySelector('.app');
+
+  hideBtn.addEventListener('click', () => {
+    app.classList.add('sidebar-hidden');
+    localStorage.setItem('sidebarHidden', 'true');
+  });
+
+  showBtn.addEventListener('click', () => {
+    app.classList.remove('sidebar-hidden');
+    localStorage.removeItem('sidebarHidden');
+  });
+
+  if (localStorage.getItem('sidebarHidden') === 'true') {
+    app.classList.add('sidebar-hidden');
+  }
+</script>
+</body>
+</html>

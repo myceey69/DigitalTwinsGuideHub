@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Baldwin Hills 6-Mile Corridor — Land Context & Infrastructure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style_exec_theme.css" />
+  <link rel="stylesheet" href="../chatbot.css" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+</head>
+
+<body>
+  <div class="app" id="app">
+    <button class="show-sidebar" id="showSidebarBtn" aria-label="Show sidebar">☰ Menu</button>
+
+    <nav>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Baldwin Hills Corridor</h1>
+          <div class="meta" style="margin-top:8px;">
+            Land Context & Infrastructure (AURA AI, 2025)
+          </div>
+        </div>
+
+
+        <button class="hide-btn" id="hideSidebarBtn" aria-label="Hide sidebar">×</button>
+      </div>
+
+      <div class="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M10.5 19a8.5 8.5 0 1 1 0-17 8.5 8.5 0 0 1 0 17Z" stroke="currentColor" opacity=".8" stroke-width="2"/>
+          <path d="M21 21l-4.35-4.35" stroke="currentColor" opacity=".8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search sections…" autocomplete="off" />
+      </div>
+<!-- Home Button -->
+<a href="../index.html" class="home-button">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+  </svg>
+  <span>Back to GuideHub</span>
+</a>
+
+      <div class="toc" id="toc">
+        <div class="group">Overview</div>
+        <a href="#overview">Executive snapshot</a>
+        <a href="#study-area">Study area & boundaries</a>
+
+        <div class="group">Context</div>
+        <a href="#land-use">Land use & housing</a>
+        <a href="#people">People & vulnerability</a>
+        <a href="#environment">Ecological stressors</a>
+
+        <div class="group">Infrastructure</div>
+        <a href="#stormwater">Stormwater systems</a>
+        <a href="#mobility">Transportation & mobility</a>
+        <a href="#gis">GIS & data modeling</a>
+
+        <div class="group">Action</div>
+        <a href="#recommendations">Recommendations</a>
+        <a href="#case-study">Site case study</a>
+        <a href="#monitoring">Monitoring</a>
+
+        <div class="group">Tools</div>
+        <a href="#map-tools">Interactive map</a>
+        <a href="#priority-tool">Quick prioritizer</a>
+      </div>
+
+      <div class="note" style="margin-top:16px;">
+        Tip: Use the search bar to filter sections. Click any section header to copy a link.
+      </div>
+    </nav>
+
+    <main>
+      <section class="hero" id="top">
+        <div>
+          <div class="badge">Baldwin Hills 6-Mile Corridor • LA County</div>
+          <h2>Corridor context, risks, and interventions — in one navigable brief.</h2>
+          <p>
+            This page summarizes corridor-wide conditions north of I-105 between I-405 and I-110:
+            land use & housing, social vulnerability, ecological stressors, and infrastructure opportunities.
+          </p>
+
+          <div class="actions">
+            <button class="btn brand" id="printBtn">Print / Save PDF</button>
+            <a class="btn" href="#map-tools">Jump to Map</a>
+            <a class="btn" href="#recommendations">Jump to Actions</a>
+          </div>
+
+          <div class="kpis" style="margin-top:18px;">
+            <div class="k stat-card animate-fade-in">
+              <div class="stat-icon">🌳</div>
+              <div class="small">Tree canopy</div>
+              <strong class="counter" data-target="2">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-1">
+              <div class="stat-icon">🏗️</div>
+              <div class="small">Imperviousness</div>
+              <strong class="counter" data-target="70">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-2">
+              <div class="stat-icon">🌊</div>
+              <div class="small">100-yr floodplain</div>
+              <strong class="counter" data-target="45">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+            <div class="k stat-card animate-fade-in delay-3">
+              <div class="stat-icon">🏘️</div>
+              <div class="small">Older housing</div>
+              <strong class="counter" data-target="65">0</strong>
+              <span class="stat-unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" style="margin:0;">
+          <h3 style="margin-top:0;">Key signals</h3>
+          <ul style="margin:0; padding-left:18px; color:#cfe3ff;">
+            <li>Older housing stock (majority built pre-1970) + high renter share</li>
+            <li>Heat, air quality, and flood risks compound with social vulnerability</li>
+            <li>Green stormwater + urban forestry = multi-benefit investments</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ======================= IMPACT METRICS ======================= -->
+      <section class="metrics-showcase">
+        <div class="metric-tile" data-aos="fade-up">
+          <div class="metric-icon heat">🌡️</div>
+          <div class="metric-content">
+            <h4>Heat Reduction</h4>
+            <div class="metric-value">5-8°F</div>
+            <div class="metric-label">LST Decrease</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="100">
+          <div class="metric-icon water">💧</div>
+          <div class="metric-content">
+            <h4>Flood Mitigation</h4>
+            <div class="metric-value">15-20%</div>
+            <div class="metric-label">Runoff Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 60%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="200">
+          <div class="metric-icon air">🌬️</div>
+          <div class="metric-content">
+            <h4>Air Quality</h4>
+            <div class="metric-value">10-15%</div>
+            <div class="metric-label">PM2.5 Reduction</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 55%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="metric-tile" data-aos="fade-up" data-aos-delay="300">
+          <div class="metric-icon bio">🦋</div>
+          <div class="metric-content">
+            <h4>Biodiversity</h4>
+            <div class="metric-value">+20%</div>
+            <div class="metric-label">Species Richness</div>
+            <div class="metric-progress">
+              <div class="metric-bar" style="--progress: 75%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="overview">
+        <h2>Executive snapshot</h2>
+        <p class="meta">
+          A corridor-level synthesis: land, people, ecology, and infrastructure.
+        </p>
+
+        <div class="grid cols-3">
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Ecology</h3>
+            <p>
+              Extremely low canopy and high impervious cover intensify urban heat island impacts and reduce
+              natural infiltration capacity.
+            </p>
+            <div class="badge">Heat • Canopy • Air</div>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Housing & Equity</h3>
+            <p>
+              Older buildings, low homeownership, and high renter occupancy complicate retrofits
+              and resilience investments.
+            </p>
+            <div class="badge">Retrofits • Stability</div>
+          </div>
+
+          <div class="card interactive-card">
+            <div class="card-glow"></div>
+            <h3>Infrastructure</h3>
+            <p>
+              Legacy stormwater systems are critical but need modernization and integration with
+              bioswales, permeable pavement, and rain gardens.
+            </p>
+            <div class="badge">Gray + Green</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>At-a-glance chart</h3>
+          <p class="meta">Illustrative corridor indicators (from report narrative).</p>
+          <div class="wf-chart-container" style="margin:0;">
+            <canvas id="corridorChart" aria-label="Baldwin Hills corridor indicators chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="study-area">
+        <h2>Study area & boundaries</h2>
+        <p>
+          The corridor is defined as ~6 miles along the north side of I-105,
+          bounded by I-405 (west) and I-110 (east) in Los Angeles County.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Spatial framing</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Runs parallel to I-105, north side</li>
+              <li>West–east: I-405 → I-110</li>
+              <li>Overlays multiple census tracts</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Key GIS layers</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Corridor boundary & Baldwin Hills Zone</li>
+              <li>Watersheds & stormwater assets</li>
+              <li>Tree planting, air filtration, transit stops</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="land-use">
+        <h2>Land use & housing</h2>
+
+        <div class="accordion">
+          <details open>
+            <summary>Land use patterns</summary>
+            <div>
+              <ul>
+                <li>Predominantly residential, with commercial/industrial near arterials and transit nodes</li>
+                <li>Very high impervious coverage limits open space and infiltration</li>
+                <li>Protected open space is typically a small fraction</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Housing conditions</summary>
+            <div>
+              <ul>
+                <li>Large share of housing built before 1970</li>
+                <li>Low homeownership; renter occupancy often dominates</li>
+                <li>Retrofit challenges are amplified by rental tenure</li>
+              </ul>
+            </div>
+          </details>
+
+          <details>
+            <summary>Built form + impacts</summary>
+            <div>
+              <ul>
+                <li>Dense grid network supports connectivity, but increases impervious area</li>
+                <li>Heat island + stormwater runoff intensify without green infrastructure</li>
+                <li>Opportunity: permeable surfaces + urban forestry + housing upgrades</li>
+              </ul>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="panel" id="people">
+        <h2>People & vulnerability</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Socioeconomic signals</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Poverty rates can reach the mid-20% range in some tracts</li>
+              <li>Education gaps limit economic mobility</li>
+              <li>Displacement pressure interacts with housing tenure patterns</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Access & adaptive capacity</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Some tracts show limited vehicle ownership → transit reliance</li>
+              <li>Digital access gaps affect emergency communications</li>
+              <li>Cooling infrastructure can be inadequate relative to heat exposure</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="environment">
+        <h2>Ecological & environmental stressors</h2>
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Heat</h3>
+            <p>
+              High imperviousness and low canopy drive severe urban heat island effects.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Air quality</h3>
+            <p>
+              Sparse canopy reduces filtration; freeway adjacency increases exposure.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Flood risk</h3>
+            <p>
+              Runoff volumes and legacy infrastructure constraints elevate flood sensitivity.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="stormwater">
+        <h2>Stormwater systems</h2>
+        <p>
+          The corridor relies on legacy drainage networks (reinforced concrete pipes and channels)
+          for runoff from I-105 and adjacent neighborhoods, and many assets are maintained by Caltrans and LACFCD.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>What exists</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Major conveyances, often large-diameter concrete</li>
+              <li>Designed for flood mitigation, but stressed by changing climate + urbanization</li>
+              <li>Some tracts report substantial 100-year floodplain exposure</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What to add</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Bioswales, rain gardens, permeable pavements near/along conveyances</li>
+              <li>Multi-benefit retrofits aligned with trails/streetscape projects</li>
+              <li>Target highest flood-risk segments first</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="mobility">
+        <h2>Transportation & mobility</h2>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Network & barriers</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>I-405 / I-105 / I-110 shape exposure (noise, air, heat)</li>
+              <li>Ped/bike infrastructure can be fragmented in key areas</li>
+              <li>Crossing I-105 can be a barrier to regional transit access</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Emerging initiatives</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Park to Playa Trail (multi-use)</li>
+              <li>Slauson Corridor Transit Neighborhood Plan</li>
+              <li>Complete Streets & Vision Zero approaches</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="gis">
+        <h2>GIS & data modeling</h2>
+        <p>
+          GIS overlays combine social, ecological, flood, stormwater, and mobility layers to identify
+          overlapping vulnerabilities and high-leverage intervention areas.
+        </p>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Inputs</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Socio-demographics</li>
+              <li>Canopy / impervious / heat</li>
+              <li>Floodplains & drainage networks</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Analysis</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Hotspot overlays</li>
+              <li>Scenario testing</li>
+              <li>Prioritization by equity + risk</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Outputs</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Targeted retrofit segments</li>
+              <li>Greening priorities</li>
+              <li>Dashboards for stakeholders</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="recommendations">
+        <h2>Recommendations</h2>
+        <div class="checklist" id="recChecklist">
+          <label class="check-item"><input type="checkbox" /> Expand urban tree canopy (drought-tolerant/native)</label>
+          <label class="check-item"><input type="checkbox" /> Add bioswales / rain gardens near flood-prone segments</label>
+          <label class="check-item"><input type="checkbox" /> Retrofit/upgrade legacy stormwater conveyances</label>
+          <label class="check-item"><input type="checkbox" /> Housing rehab: heat-resilient design + ventilation + IAQ</label>
+          <label class="check-item"><input type="checkbox" /> Expand cooling centers + shade at stops/schools/parks</label>
+          <label class="check-item"><input type="checkbox" /> Protected bike lanes + safe routes + crossings</label>
+          <label class="check-item"><input type="checkbox" /> Improve emergency comms (digital access) + preparedness</label>
+          <label class="check-item"><input type="checkbox" /> Community-led engagement + anti-displacement protections</label>
+        </div>
+
+        <div class="result" id="recScore" style="margin-top:18px;">
+          Select actions to build a quick intervention bundle.
+        </div>
+      </section>
+
+      <section class="panel" id="case-study">
+        <h2>Site case study</h2>
+        <p>
+          Example Caltrans stormwater asset north of I-105 (narrative case) — an opportunity spine for
+          green stormwater + urban forestry + active transportation co-benefits.
+        </p>
+
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Why it matters</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>High imperviousness + flood sensitivity</li>
+              <li>Very low canopy and high heat exposure</li>
+              <li>Legacy materials/design need climate-ready upgrades</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What to do</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Inline detention/filtration</li>
+              <li>Depave edges → bioswales/permeable pavement</li>
+              <li>Tree planting along easements; connect to schools/transit</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="monitoring">
+        <h2>Monitoring</h2>
+        <p>
+          Track corridor outcomes with practical metrics: canopy change, heat exposure, flood incidents,
+          stormwater performance, mobility access, and community health indicators.
+        </p>
+
+        <div class="grid cols-3">
+          <div class="card">
+            <h3>Environment</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Canopy %</li>
+              <li>Surface temperature</li>
+              <li>PM2.5 proxy / filtration indices</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Infrastructure</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Flood events / complaints</li>
+              <li>GSI performance</li>
+              <li>Asset condition updates</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Equity</h3>
+            <ul style="padding-left:18px; margin:0;">
+              <li>Cooling access</li>
+              <li>Transit access & safety</li>
+              <li>Anti-displacement signals</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="map-tools">
+        <h2>Interactive map</h2>
+        <p class="meta">
+          A simple corridor locator + example markers (replace with your GIS layers later).
+        </p>
+        <div id="map" role="application" aria-label="Map of Baldwin Hills 6-mile corridor"></div>
+
+        <div class="note" style="margin-top:16px;">
+          Want the map to use your real corridor boundary? If you export GeoJSON from your GIS, I can wire it in.
+        </div>
+      </section>
+
+      <section class="panel" id="priority-tool">
+        <h2>Quick prioritizer</h2>
+        <p>
+          Use the sliders to quickly sketch an “intervention emphasis” and get a suggested bundle.
+        </p>
+
+        <div class="calc">
+          <div class="row">
+            <label>
+              Heat priority (0–10)
+              <input id="heatInput" type="number" min="0" max="10" value="8" />
+            </label>
+            <label>
+              Flood priority (0–10)
+              <input id="floodInput" type="number" min="0" max="10" value="7" />
+            </label>
+            <label>
+              Mobility priority (0–10)
+              <input id="mobilityInput" type="number" min="0" max="10" value="6" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button class="btn brand" id="buildBundleBtn">Build bundle</button>
+            <button class="btn" id="resetBundleBtn">Reset</button>
+          </div>
+
+          <div class="result" id="bundleResult" style="margin-top:14px;">
+            Your bundle will appear here.
+          </div>
+        </div>
+      </section>
+
+      <footer class="meta" style="display:block; margin:24px 0 40px;">
+        Built as a navigable summary site. Data and narrative from the Baldwin Hills corridor report (AURA AI, 2025).
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- AI Chatbot -->
+  <script src="../config.js"></script>
+  <script src="../baldwin-pdf-content.js"></script>
+  <script src="../baldwin-chatbot.js"></script>
+
+  <!-- Chatbot HTML -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <div class="chatbot-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        AI Assistant
+      </div>
+      <button id="chatbot-close" class="chatbot-close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div id="chatbot-messages" class="chatbot-messages"></div>
+    <div class="chatbot-input">
+      <input id="chatbot-input-field" type="text" placeholder="Ask me about the Baldwin Hills project..." />
+      <button id="chatbot-send">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="22" y1="2" x2="11" y2="13"></line>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Chatbot Toggle Button -->
+  <button id="chatbot-toggle" class="chatbot-toggle">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
